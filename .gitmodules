@@ -4,3 +4,6 @@
 [submodule "2° Semestre - 2026/Projeto Back-End - PBE1 (Prof.Andreza Quintas)/Atividade 10 - LogisExpress"]
 	path = 2° Semestre - 2026/Projeto Back-End - PBE1 (Prof.Andreza Quintas)/Atividade 10 - LogisExpress
 	url = https://github.com/luiz-souzaa/LogisExpress.git
+[submodule "2° Semestre - 2026/Projeto Back-End - PBE1 (Prof.Andreza Quintas)/Atividade 7 - Telefone sem fio"]
+	path = 2° Semestre - 2026/Projeto Back-End - PBE1 (Prof.Andreza Quintas)/Atividade 7 - Telefone sem fio
+	url = https://github.com/luiz-souzaa/telefone-sem-fio.git
