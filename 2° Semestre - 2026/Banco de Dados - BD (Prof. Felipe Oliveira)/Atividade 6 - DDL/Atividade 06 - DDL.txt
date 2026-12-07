@@ -1,0 +1,95 @@
+-- Criação do banco de dados da StoreDB
+CREATE DATABASE storeDB;
+
+-- Seleção do banco de dados como o atual
+USE storeDB;
+
+-- Criação da tabela de dados pessoais dos usuários (clientes e funcionários)
+CREATE TABLE users_data(
+    cpf INT(11) PRIMARY KEY NOT NULL,
+    email VARCHAR(200) NOT NULL UNIQUE,
+    phone_number INT(13) NOT NULL UNIQUE,
+    date_birth DATE NOT NULL
+);
+
+-- Criação da tabela dos endereços dos usuários (clientes e funcionários)
+CREATE TABLE addresses(
+    id_addresses INT(8) PRIMARY KEY AUTO_INCREMENT,
+    zip_code INT(8) NOT NULL,
+    adress VARCHAR(250) NOT NULL,
+    neighbourhood VARCHAR (100) NOT NULL,
+    adress_number INT(10) NOT NULL,
+    adress_complement VARCHAR(60) DEFAULT "-",
+    additional_info VARCHAR(100) DEFAULT "-"
+);
+
+-- Criação da tabela com a identificação dos clientes, juntando as informações pessoais e de endereço
+CREATE TABLE costumers(
+    id_costumer INT(12) PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(250) NOT NULL,
+    
+    cpf INT NOT NULL, 
+    FOREIGN KEY (cpf) REFERENCES users_data(cpf),
+    
+    id_addresses INT NOT NULL,
+    FOREIGN KEY (id_addresses) REFERENCES addresses(id_addresses)
+);
+
+-- Criação da tabela com a identificação dos funcionários, juntando as informações pessoais e de endereço
+CREATE TABLE employee(
+    id_NIF INT(6) PRIMARY KEY AUTO_INCREMENT, 
+    name VARCHAR(250) NOT NULL, 
+    employee_function VARCHAR(160),
+    
+    cpf INT NOT NULL,
+    FOREIGN KEY (cpf) REFERENCES users_data (cpf),
+    
+    id_addresses INT NOT NULL,
+    FOREIGN KEY (id_addresses) REFERENCES addresses (id_addresses)
+);
+
+-- Criação da tabela contendo a identificação dos produtos, juntando as informações de características dos produtos
+CREATE TABLE products( 
+    id_product INT(12) PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(250) NOT NULL
+);
+
+-- Criação da tabela contendo as características dos produtos
+CREATE TABLE product_features(
+    brand VARCHAR(200) NOT NULL,
+    weight DECIMAL(8,3) NOT NULL,
+    size DECIMAL(8,2) NOT NULL,
+    expiration_date DATE NOT NULL,
+    product_lot VARCHAR(20) NOT NULL,
+    
+    id_product INT NOT NULL,
+    FOREIGN KEY (id_product) REFERENCES products (id_product)
+);
+
+-- Criação da tabela contendo os pedidos, juntando com as informações dos clientes
+CREATE TABLE orders(
+    id_order INT(14) PRIMARY KEY AUTO_INCREMENT,
+    log_date DATETIME NOT NULL,
+    gross_value DECIMAL(8,2) NOT NULL,
+    final_value DECIMAL(8,2),
+    
+    id_costumer INT NOT NULL,
+    FOREIGN KEY (id_costumer) REFERENCES costumers (id_costumer),
+    id_item_order INT NOT NULL
+);
+
+-- Criação da tabela contendo os itens dos pedidos e fazendo a ponte entre a tabela de pedidos e de produtos
+CREATE TABLE order_item(
+    id_item_order INT(8) PRIMARY KEY AUTO_INCREMENT,
+    product_quantity INT(8) NOT NULL,
+    
+    id_order INT NOT NULL,
+    FOREIGN KEY (id_order) REFERENCES orders (id_order),
+    id_product INT NOT NULL,
+    FOREIGN KEY (id_product) REFERENCES products (id_product)
+);
+
+-- Adição de chave estrangeira à tabela orders, conectando-a à tabela order_item
+ALTER TABLE orders
+ADD CONSTRAINT order_item
+FOREIGN KEY (id_item_order) REFERENCES order_item (id_item_order);
